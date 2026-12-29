@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 import pers.neige.neigeitems.action.ActionContext;
 import pers.neige.neigeitems.config.ConfigReader;
 import pers.neige.neigeitems.manager.BaseActionManager;
-import pers.neige.neigeitems.script.CompiledScript;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -21,7 +20,6 @@ import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assumptions.assumeTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.mock;
@@ -144,8 +142,7 @@ public class JoinParserTest {
     }
 
     @Test
-    void shouldMatchSectionForTransformWhenNashornAvailable() {
-        assumeTrue(isNashornAvailable(), "nashorn unavailable");
+    void shouldMatchSectionForTransform() {
         assertNodeEqualsSection(config(
             "list", Arrays.asList("a", "b", "c"),
             "transform", "return this.it + this.index"
@@ -167,15 +164,6 @@ public class JoinParserTest {
             section.set(entry.getKey(), entry.getValue());
         }
         return section;
-    }
-
-    private static boolean isNashornAvailable() {
-        try {
-            new CompiledScript("function main() { return 1 }");
-            return true;
-        } catch (Throwable ignored) {
-            return false;
-        }
     }
 
     private String parse(Object... values) {

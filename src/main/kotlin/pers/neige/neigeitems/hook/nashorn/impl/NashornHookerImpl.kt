@@ -1,10 +1,13 @@
 package pers.neige.neigeitems.hook.nashorn.impl
 
+import org.openjdk.nashorn.api.scripting.NashornScriptEngineFactory
+import org.openjdk.nashorn.api.scripting.ScriptObjectMirror
 import pers.neige.neigeitems.hook.nashorn.NashornHooker
-import pers.neige.neigeitems.libs.nashorn.api.scripting.NashornScriptEngineFactory
-import pers.neige.neigeitems.libs.nashorn.api.scripting.ScriptObjectMirror
 import javax.script.Invocable
 import javax.script.ScriptEngine
+
+// 脚本可独立使用，获取引擎时无需初始化 Bukkit 和 NMS 挂钩。
+internal val nashornHooker: NashornHooker = NashornHookerImpl()
 
 /**
  * openjdk nashorn挂钩

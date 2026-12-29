@@ -1,6 +1,6 @@
 package pers.neige.neigeitems.script
 
-import pers.neige.neigeitems.manager.HookerManager.nashornHooker
+import pers.neige.neigeitems.hook.nashorn.impl.nashornHooker
 import java.io.File
 import java.io.Reader
 import javax.script.Invocable

@@ -179,7 +179,7 @@ public class NewItemBuilder extends ItemBuilder {
                     List<String> originLore = config.getStringList(key);
                     List<RefComponent> finalLore = new ArrayList<>();
                     for (String rawLore : originLore) {
-                        for (String loreText : ChatColor.translateAlternateColorCodes('&', rawLore).split("\\n")) {
+                        for (String loreText : rawLore.split("\\n")) {
                             finalLore.add(parseLegacyComponent(loreText));
                         }
                     }

@@ -17,9 +17,7 @@ import pers.neige.neigeitems.hook.itemsadder.impl.ItemsAdderHookerImpl
 import pers.neige.neigeitems.hook.magicgem.MagicGemHooker
 import pers.neige.neigeitems.hook.magicgem.impl.MagicGemHookerImpl
 import pers.neige.neigeitems.hook.mythicmobs.MythicMobsHooker
-import pers.neige.neigeitems.hook.nashorn.NashornHooker
-import pers.neige.neigeitems.hook.nashorn.impl.LegacyNashornHookerImpl
-import pers.neige.neigeitems.hook.nashorn.impl.NashornHookerImpl
+import pers.neige.neigeitems.hook.nashorn.impl.nashornHooker as defaultNashornHooker
 import pers.neige.neigeitems.hook.nms.NMSHooker
 import pers.neige.neigeitems.hook.oraxen.OraxenHooker
 import pers.neige.neigeitems.hook.oraxen.impl.OraxenHookerImpl
@@ -39,23 +37,7 @@ import java.util.function.BiFunction
  * 插件兼容管理器, 用于尝试与各个软依赖插件取得联系
  */
 object HookerManager {
-    private fun check(clazz: String): Boolean {
-        return try {
-            Class.forName(clazz)
-            true
-        } catch (error: Throwable) {
-            false
-        }
-    }
-
-    val nashornHooker: NashornHooker =
-        when {
-            // jdk11 以下使用 jdk 自带 nashorn
-            check("jdk.nashorn.api.scripting.NashornScriptEngineFactory") && ((System.getProperty("java.class.version")
-                .toDoubleOrNull() ?: 0.0) < 55.0) -> LegacyNashornHookerImpl()
-            // jdk11 以上使用 openjdk nashorn
-            else -> NashornHookerImpl()
-        }
+    val nashornHooker = defaultNashornHooker
 
     val nmsHooker: NMSHooker =
         try {

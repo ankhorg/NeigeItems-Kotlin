@@ -102,8 +102,8 @@ dependencies {
     implementation(kotlin("stdlib"))
     // javassist
     implementation("org.javassist:javassist:3.20.0-GA")
-    // openjdk-nashorn
-    implementation(fileTree("libs/relocated-nashorn-15.4.jar"))
+    // Neige7/nashorn
+    implementation("org.openjdk.nashorn:nashorn-core:15.11.10")
     // fastjson2
     implementation("com.alibaba.fastjson2:fastjson2-kotlin:2.0.62")
     // multiple-string-searcher
@@ -158,6 +158,8 @@ tasks {
         relocate("com.alibaba.fastjson2", "${rootProject.group}.libs.fastjson2")
         // asm
         relocate("org.objectweb.asm", "${rootProject.group}.libs.asm9")
+        // nashorn
+        relocate("org.openjdk.nashorn", "${rootProject.group}.libs.nashorn")
         // JvmHacker
         relocate("bot.inker.acj", "${rootProject.group}.libs.acj")
         // slf4j

@@ -38,6 +38,27 @@ jobs:
         run: |-
           chmod +x gradlew
           ./gradlew publishToMavenLocal --no-daemon
+      # 拉取支持 Java 8 和 Shadow 重定向的 Nashorn
+      - &checkout-nashorn
+        name: checkout nashorn-modified
+        uses: actions/checkout@v4
+        with:
+          # 改版 Nashorn 的公开仓库
+          repository: Neige7/nashorn
+          # 固定到与 Gradle 依赖一致的 15.11.10
+          ref: f6ab51eee21cd3ebee41027669feb932d2749e3a
+          # 独立检出目录
+          path: nashorn-modified
+          # 只读拉取，无需保留凭据
+          persist-credentials: false
+      # 将引擎和声明 ASM 依赖的 POM 一起安装到本地 Maven 仓库
+      - &install-nashorn
+        name: install nashorn-modified to Maven local
+        working-directory: nashorn-modified
+        run: |-
+          ant -f make/nashorn/build.xml artifacts
+          artifact=build/nashorn/artifacts/nashorn-core-15.11.10
+          mvn -B install:install-file -Dfile="$artifact.jar" -DpomFile="$artifact.pom"
       # 编译出静态页面
       - name: Build
         run: |-
@@ -83,6 +104,9 @@ jobs:
         run: |-
           chmod +x gradlew
           ./gradlew publishToMavenLocal --no-daemon
+      # 构建任务使用独立的本地 Maven 仓库，复用相同的检出和安装步骤
+      - *checkout-nashorn
+      - *install-nashorn
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       # 构建项目成品
